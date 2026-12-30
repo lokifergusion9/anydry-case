@@ -9,9 +9,9 @@ Deadline: **Thursday, 31 December 2026, 11:59 PM**, by replying to the case stud
 
 ## 2. Build
 - [ ] Sheet with 50 made-up entries: contacts, tickets, stores
-- [ ] Clickable demo: type a message, see it classified, routed and saved
+- [ ] Simple demo page on the same 50 entries: enter a message, see its type, team and contact
 - [ ] Washerman search by store
-- [ ] Role switch that shows access rules
+- [ ] One filtered view per role to show access rules
 
 ## 3. Test
 - [ ] Six messages reach the right teams

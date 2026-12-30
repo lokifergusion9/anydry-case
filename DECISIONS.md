@@ -4,9 +4,9 @@
 | Phase | Stores | System |
 |---|---|---|
 | 1 | 5 to about 50 | Zoho CRM for the central team; stores get tasks on WhatsApp |
-| 2 | About 50 to 1,000 | Own database and web app; calling and WhatsApp stay rented |
+| 2 | Beyond about 50 | Review: own database and web app, with calling and WhatsApp still rented |
 
-**Why change:** per-user pricing suits a small central team, but not a login for every store. Test the change at 40 stores so there is time to move.
+**Why change:** per-user pricing suits a small central team, but not a login for every store. Phase 2 is a direction, not a commitment. Decide at about 40 stores, using real ticket numbers.
 
 ## Options compared
 | Option | Good | Problem | Decision |
@@ -30,8 +30,7 @@
 | Cloud calling | 10-user plan | 5,000 | Published by third parties |
 | WhatsApp messages | (2,250 tickets x 3 replies - 1,000 free) x 0.115 | 660 | Published by third parties |
 | WhatsApp provider | Subscription | 3,000 | Assumption, get a quote |
-| AI classification | Free-text messages only | 1,000 | Assumption, measure in pilot |
-| **Total** | | **About 18,000** | About 21,300 with 18% GST |
+| **Total** | | **About 17,000** | About 20,100 with 18% GST |
 
 Setup work is extra: allow Rs 50,000 to 1 lakh (assumption).
 
@@ -43,14 +42,14 @@ Setup work is extra: allow Rs 50,000 to 1 lakh (assumption).
 | WhatsApp messages at 1,000 stores | About Rs 1.55 lakh/month | 13.5 lakh messages x 0.115 |
 | Calling | Depends on minutes | Get a quote |
 
-At 1,000 stores, one Zoho login per store would cost about Rs 14 lakh a month, so the build cost is recovered in a few months.
+At 1,000 stores, one Zoho login per store would cost about Rs 14 lakh a month, so building becomes worth it well before that. These are rough figures for direction only.
 
 ## Other decisions
 | # | Decision | Reason |
 |---|---|---|
 | 1 | Phone number identifies a contact | Every source has it; email is rare |
 | 2 | One contact, many roles | Avoids storing one person twice |
-| 3 | Rules before AI | Cheaper, predictable, works if AI is down |
+| 3 | Menu and keywords first, AI later | Cheaper and predictable; the pilot gives real messages to test AI on |
 | 4 | Complaints go to central support | A store should not judge itself alone |
 | 5 | Stores use WhatsApp in phase 1 | No training and no extra logins |
 | 6 | Keep rejected applicants | They are the next hiring pool |
@@ -59,15 +58,18 @@ At 1,000 stores, one Zoho login per store would cost about Rs 14 lakh a month, s
 | Risk | Response |
 |---|---|
 | Staff keep using personal numbers | Publish only company numbers; check monthly |
-| AI sends enquiries to the wrong team | 80% confidence limit, one-tap reassign, weekly review |
+| Enquiries go to the wrong team | Easy reassign, weekly review of mistakes |
 | Moving from Zoho is painful | Use the same field names and IDs from day one |
-| Stores ignore tasks | Automatic reassignment; response time in the store scorecard |
+| Stores ignore tasks | Central support follows up; weekly response time shared with stores |
 
 ## Rollout
-- **Weeks 1-2:** company numbers, ticket types and deadlines; import and clean old contacts
-- **Weeks 3-4:** pilot in 1 store
-- **Weeks 5-6:** correct the rules, then all 5 stores
-- **After that:** every new franchise store joins on its opening day
+- **Weeks 1-2:** agree types, owners and deadlines; set up the CRM and company numbers
+- **Weeks 3-4:** import and clean old contacts; train the central team
+- **Weeks 5-8:** pilot in 1 store, fix what fails
+- **Weeks 9-12:** add the other 4 stores
+- **After that:** each new store joins on opening day
+
+One intern can run this with support from the current team and the CRM vendor.
 
 ## Price sources, checked 30 December 2026
 Confirm on each vendor's own page before using these figures.

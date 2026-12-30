@@ -18,12 +18,12 @@ AnyDry runs 5 stores in Gurugram and wants to reach about 1,000, mostly franchis
 Central support, franchise sales, HR, procurement, store owners, store staff, riders, area managers and the founder.
 
 ## Success measures
-| Measure | Target |
+| Measure | Target after 3 months at 5 stores |
 |---|---|
-| Enquiries recorded as a ticket | 100%, including missed calls |
+| Enquiries recorded as a ticket | 95%, including missed calls |
 | Tickets with a named owner | 100% |
-| Tickets answered within deadline | 90% or more |
-| Tickets needing a human to classify | 5% or less |
+| Tickets answered within deadline | 80% |
+| Tickets sorted without a human | 70% |
 | Find 10 experienced washermen near a store | Under 5 minutes |
 
 ## Scale
@@ -31,17 +31,26 @@ Central support, franchise sales, HR, procurement, store owners, store staff, ri
 |---|---|---|---|
 | Enquiries per day | 75 | 750 | 15,000 |
 | People to sort all by hand | 1 | 4 | 75 |
-| People to sort only the unsure 5% | 1 | 1 | 4 |
+| People to sort only the unclear ones | 1 (30% unclear) | 1 (20%) | 4 (5%) |
 
 ## Assumptions
 1. Each store generates 15 enquiries a day.
 2. One person can sort 200 enquiries a day.
-3. The system is unsure about 5% of enquiries. Measure this in the pilot.
+3. About 30% of enquiries need a human at first, falling to 5% as rules and AI improve. The pilot will show the real figure.
 4. "Experienced" means 2 or more years of work.
 5. "Near a store" means within 5 km, widened to 10 km and then 15 km if there are too few results.
 6. AnyDry can move store numbers to company-owned virtual numbers.
 7. Store owners and staff all use WhatsApp.
 8. Orders and billing stay in the current system. This project covers enquiries and contacts only.
+
+## First version and later
+| First version (5 stores) | Later, only when needed |
+|---|---|
+| Company numbers, WhatsApp menu, ad leads in one CRM | AI reading free text |
+| Six types, one owner and one deadline each | Automatic reassignment between stores |
+| Duplicate check on phone number | Suggested merges on name and pincode |
+| Five access roles, export by admin only | Masked calling, alerts on unusual viewing |
+| Weekly report from the CRM | Live dashboard, own database |
 
 ## Out of scope
 Billing, garment tracking, rider route planning and royalty calculation.

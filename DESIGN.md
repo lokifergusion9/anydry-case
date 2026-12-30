@@ -6,6 +6,8 @@
 3. Route by type first, then by location.
 4. Every ticket has one owner, one deadline and a closing reason.
 
+This page shows the full design. The first version is smaller: see [PROBLEM.md](PROBLEM.md#first-version-and-later).
+
 ## Flow
 ```mermaid
 flowchart TD
@@ -39,8 +41,8 @@ flowchart TD
 | 1 | Source | Franchise portal means franchise lead |
 | 2 | Menu | "Press 1 for pickup", or a WhatsApp button |
 | 3 | Open ticket | A reply from the same phone joins its open ticket |
-| 4 | AI on free text, in Hindi, English or Hinglish | "kapde pe daag reh gaya" means complaint |
-| 5 | Human | AI confidence is below 80% |
+| 4 | Keywords at first, AI later, on Hindi, English or Hinglish text | "kapde pe daag reh gaya" means complaint |
+| 5 | Human | No clear match in steps 1 to 4 |
 
 - If a message has two requests, create two tickets. Handle the complaint first.
 - A known role is a hint, never the answer. An existing customer may be asking about a franchise.
@@ -49,7 +51,7 @@ flowchart TD
 ## Routing and deadlines
 | Type | Owner | First response | Close within | If late |
 |---|---|---|---|---|
-| Pickup | Nearest open store | 15 min | Same day | Next nearest store, then area manager |
+| Pickup | Nearest open store | 15 min | Same day | Central support calls the store, then the area manager |
 | Complaint | Central support, with store tagged | 30 min | 48 hours | Area manager, then founder |
 | Franchise lead | Franchise sales | 1 hour | Decision in 30 days | Sales head, then founder |
 | Job applicant | HR | 24 hours | 7 days | HR head |
@@ -69,9 +71,9 @@ A ticket needs a closing reason: done, not interested, not eligible, duplicate, 
 | Missed call | Ticket created, WhatsApp sent, callback queued |
 | Walk-in | Customer scans a QR code, or staff enter phone and type |
 | Customer has no nearby store | Tag as "area not served"; use it to plan new stores |
-| Store ignores a pickup | Reassigned after 15 minutes |
+| Store ignores a pickup | Central support calls the store after 15 minutes; automatic reassignment comes later |
 | Employee leaves | Login closed and open tickets reassigned the same day |
-| AI service is down | Menu still works; free text goes to the human queue |
+| Message does not match anything | Goes to the human queue |
 
 ## Worked example: six messages in one hour
 | # | Message | Type | Goes to | How it is stored | Closed when |
