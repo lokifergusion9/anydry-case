@@ -2,6 +2,18 @@
 
 Deadline: **Thursday, 31 December 2026, 11:59 PM**, by replying to the case study email.
 
+## Next steps, in order
+| # | Step | Output | Done when |
+|---|---|---|---|
+| 1 | Review assumptions and decisions | Changes to the planning files | Lokesh agrees with every number |
+| 2 | Confirm prices on vendor pages | DECISIONS.md | Each price has a vendor link or is marked as an assumption |
+| 3 | Make the sheet | `submission/` sheet | 50 entries, contacts, stores and washerman search work |
+| 4 | Put the demo online | Public link | Opens in a private window without signing in |
+| 5 | Write the solution document | `submission/` PDF | Covers all six deliverables, the example and assumptions |
+| 6 | Make the slides | `submission/` PDF | Takes 5 minutes or less with a timer |
+| 7 | Prepare to explain | Practice notes, not in this repo | Every number and decision can be explained without notes |
+| 8 | Send | Email reply | Links checked, files attached, sent before the deadline |
+
 ## 1. Plan
 - [x] Problem, design, data model, decisions
 - [ ] Lokesh reviews the assumptions and decisions
