@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AnyDry case TECH-2: solution, Lokesh Kumar</title>
+<style>
+@page{size:A4;margin:15mm 15mm 16mm;@bottom-right{content:counter(page);font:9px Helvetica,Arial,sans-serif;color:#5a6b7a}}
+body{margin:0;color:#16283a;font:10.5pt/1.45 Helvetica,Arial,sans-serif}
+h1{font-size:21pt;margin:0 0 3pt}h2{font-size:14pt;color:#0b6e75;border-bottom:1.5pt solid #0b6e75;padding-bottom:2pt;margin:17pt 0 7pt;break-after:avoid}
+h3{font-size:11pt;margin:10pt 0 4pt;break-after:avoid}p{margin:0 0 6pt}ul,ol{margin:0 0 7pt;padding-left:16pt}li{margin-bottom:2pt}
+table{border-collapse:collapse;width:100%;font-size:9.3pt;margin:3pt 0 8pt}th,td{border:.6pt solid #c6d2da;padding:3.5pt 6pt;text-align:left;vertical-align:top}th{background:#e2f1f1}tr{break-inside:avoid}
+.meta{color:#5a6b7a;margin-bottom:9pt}.box{background:#e2f1f1;border-radius:5pt;padding:8pt 11pt;margin:6pt 0 4pt}.box ul{margin:0}
+a{color:#0b6e75}figure{margin:4pt 0;break-inside:avoid}svg{width:100%;height:auto;display:block}
+.keep{break-inside:avoid}
+</style></head><body>
+
+<h1>Lead routing and one contact list for AnyDry</h1>
+<p class="meta">Case TECH-2, Founder's Office Internship, Round 2 &middot; Lokesh Kumar &middot; December 2026<br>
+Demo: <a href="https://lokifergusion9.github.io/anydry-case/demo/">lokifergusion9.github.io/anydry-case/demo</a> &middot;
+Sheet: <a href="https://github.com/lokifergusion9/anydry-case/raw/main/submission/AnyDry_TECH2_sheet.xlsx">AnyDry_TECH2_sheet.xlsx</a></p>
+
+<div class="box"><ul>
+<li><b>The problem I am solving:</b> an enquiry has no owner or deadline, and contacts sit on personal phones.</li>
+<li><b>The fix:</b> every call or message becomes a ticket with one owner and one deadline. Every person is stored once, against their phone number.</li>
+<li><b>To start (5 stores):</b> Zoho CRM with MyOperator for calls and WhatsApp, about Rs 24,500 a month before GST.</li>
+<li><b>Later (about 100 stores):</b> move to AnyDry's own app, when every store needs its own login.</li>
+</ul></div>
+
+<h2>1. Flow diagram</h2>
+<figure>
+<svg viewBox="0 0 700 560" font-family="Helvetica,Arial,sans-serif" font-size="11.5" fill="#16283a" role="img" aria-label="Sources to classification to routing to team queues to closure">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b6274"/></marker></defs>
+<g fill="#fff" stroke="#0b6e75">
+<rect x="2" y="2" width="108" height="42" rx="6"/><rect x="119" y="2" width="108" height="42" rx="6"/><rect x="236" y="2" width="108" height="42" rx="6"/><rect x="353" y="2" width="108" height="42" rx="6"/><rect x="470" y="2" width="108" height="42" rx="6"/><rect x="587" y="2" width="111" height="42" rx="6"/>
+</g>
+<g text-anchor="middle"><text x="56" y="28">Main number</text><text x="173" y="28">Store numbers</text><text x="290" y="28">WhatsApp</text><text x="407" y="20">Meta and</text><text x="407" y="34">Google ads</text><text x="524" y="20">Franchise</text><text x="524" y="34">portals</text><text x="642" y="28">Walk-ins (QR)</text></g>
+<g stroke="#4b6274" fill="none"><path d="M56 44V60H642V44M173 44V60M290 44V60M407 44V60M524 44V60"/><path d="M350 60V76" marker-end="url(#a)"/></g>
+<rect x="190" y="78" width="320" height="42" rx="6" fill="#e2f1f1" stroke="#0b6e75"/>
+<g text-anchor="middle"><text x="350" y="96" font-weight="bold">Create ticket, clean the phone number</text><text x="350" y="111">Known number: same contact. New number: new contact.</text></g>
+<path d="M350 120V138" stroke="#4b6274" marker-end="url(#a)"/>
+<rect x="150" y="140" width="400" height="58" rx="6" fill="#e2f1f1" stroke="#0b6e75"/>
+<g text-anchor="middle"><text x="350" y="158" font-weight="bold">Classify, cheapest check first</text><text x="350" y="174">source &#8594; call menu or button &#8594; open ticket from same phone</text><text x="350" y="189">&#8594; keywords now, AI later</text></g>
+<rect x="580" y="140" width="118" height="58" rx="6" fill="#fdf0e2" stroke="#a3480c"/>
+<g text-anchor="middle"><text x="639" y="166">Unclear: a person</text><text x="639" y="181">decides in 15 min</text></g>
+<g stroke="#4b6274" fill="none"><path d="M550 158H578" marker-end="url(#a)"/><path d="M639 198V224H352" marker-end="url(#a)"/><path d="M350 198V240" marker-end="url(#a)"/></g>
+<rect x="190" y="242" width="320" height="30" rx="6" fill="#e2f1f1" stroke="#0b6e75"/>
+<text x="350" y="261" text-anchor="middle" font-weight="bold">Route by type first, then by location</text>
+<g stroke="#4b6274" fill="none"><path d="M350 272V288M56 302V288H642V302M173 288V302M290 288V302M407 288V302M524 288V302"/></g>
+<g fill="#fff" stroke="#0b6e75">
+<rect x="2" y="302" width="108" height="78" rx="6"/><rect x="119" y="302" width="108" height="78" rx="6"/><rect x="236" y="302" width="108" height="78" rx="6"/><rect x="353" y="302" width="108" height="78" rx="6"/><rect x="470" y="302" width="108" height="78" rx="6"/><rect x="587" y="302" width="111" height="78" rx="6"/>
+</g>
+<g text-anchor="middle">
+<g font-weight="bold"><text x="56" y="320">Pickup</text><text x="173" y="320">Complaint</text><text x="290" y="320">Franchise</text><text x="407" y="320">Job applicant</text><text x="524" y="320">Vendor</text><text x="642" y="320">RWA</text></g>
+<text x="56" y="340">Nearest store</text><text x="173" y="340">Central support</text><text x="290" y="340">Franchise sales</text><text x="407" y="340">HR</text><text x="524" y="340">Procurement</text><text x="642" y="340">Partnerships</text>
+<g fill="#5a6b7a"><text x="56" y="362">reply 15 min</text><text x="173" y="362">reply 30 min</text><text x="290" y="362">reply 1 hour</text><text x="407" y="362">reply 24 hours</text><text x="524" y="362">reply 48 hours</text><text x="642" y="362">reply 24 hours</text></g>
+</g>
+<g stroke="#4b6274" fill="none"><path d="M56 380V396H642V380M173 380V396M290 380V396M407 380V396M524 380V396"/><path d="M350 396V414" marker-end="url(#a)"/></g>
+<rect x="240" y="416" width="220" height="34" rx="6" fill="#e2f1f1" stroke="#0b6e75"/>
+<text x="350" y="437" text-anchor="middle" font-weight="bold">Done before the deadline?</text>
+<rect x="520" y="416" width="178" height="34" rx="6" fill="#fdf0e2" stroke="#a3480c"/>
+<text x="609" y="437" text-anchor="middle">Escalate to the next person</text>
+<g stroke="#4b6274" fill="none"><path d="M460 427H518" marker-end="url(#a)"/><path d="M609 450V462H400V452" marker-end="url(#a)"/><path d="M350 450V488" marker-end="url(#a)"/></g>
+<text x="487" y="421" text-anchor="middle" font-size="10">no</text><text x="362" y="478" font-size="10">yes</text>
+<rect x="220" y="490" width="260" height="34" rx="6" fill="#0b6e75"/>
+<text x="350" y="511" text-anchor="middle" fill="#fff" font-weight="bold">Close with a reason</text>
+<path d="M220 507H96V386" stroke="#4b6274" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/>
+<text x="96" y="545" font-size="10.5">Person replies within 7 days: reopen, same owner</text>
+</svg>
+</figure>
+
+<div class="keep"><h3>How each source gets in</h3>
+<table>
+<tr><th style="width:26%">Source</th><th>How it becomes a ticket</th></tr>
+<tr><td>Main and store numbers</td><td>Company-owned virtual numbers with a key menu (1 pickup, 2 complaint, 3 franchise, 4 job, 5 supplier). No key pressed: a person answers and picks the type. A missed call gets a WhatsApp message and a callback.</td></tr>
+<tr><td>WhatsApp</td><td>One company WhatsApp Business account with buttons for the common requests.</td></tr>
+<tr><td>Meta and Google ads</td><td>Lead forms connected to the CRM.</td></tr>
+<tr><td>Franchise portals</td><td>Connected where the portal allows it, otherwise entered by franchise sales.</td></tr>
+<tr><td>Walk-ins</td><td>Customer scans a QR code, or staff send the phone number and type.</td></tr>
+</table></div>
+
+<h3>Classification</h3>
+<table>
+<tr><th style="width:6%">#</th><th style="width:30%">Check</th><th>Example</th></tr>
+<tr><td>1</td><td>Source</td><td>A franchise portal enquiry is a franchise lead.</td></tr>
+<tr><td>2</td><td>Call menu or WhatsApp button</td><td>Key 2 means complaint.</td></tr>
+<tr><td>3</td><td>Open ticket from the same phone</td><td>A reply joins that ticket, so there is no second ticket.</td></tr>
+<tr><td>4</td><td>Keywords at first, AI later (Hindi, English, Hinglish)</td><td>"Shirt pe daag reh gaya" is a complaint.</td></tr>
+<tr><td>5</td><td>A person</td><td>Anything still unclear. Each correction is saved to improve step 4.</td></tr>
+</table>
+<p>A known role is only a hint: an existing customer may be asking about a franchise. If one message asks for two things, the person checking it makes two tickets and handles the complaint first.</p>
+
+<h3>Deadlines and escalation</h3>
+<table>
+<tr><th>Type</th><th>Owner</th><th>First reply</th><th>Close within</th><th>If late</th></tr>
+<tr><td>Pickup</td><td>Nearest open store</td><td>15 min</td><td>Same day</td><td>Support calls the store, then the area manager</td></tr>
+<tr><td>Complaint</td><td>Central support, store tagged</td><td>30 min</td><td>48 hours</td><td>Area manager, then founder</td></tr>
+<tr><td>Franchise lead</td><td>Franchise sales</td><td>1 hour</td><td>Decision in 30 days</td><td>Sales head, then founder</td></tr>
+<tr><td>Job applicant</td><td>HR</td><td>24 hours</td><td>7 days</td><td>HR head</td></tr>
+<tr><td>Vendor</td><td>Procurement</td><td>48 hours</td><td>7 days</td><td>Operations head</td></tr>
+<tr><td>RWA contact</td><td>Partnerships</td><td>24 hours</td><td>14 days</td><td>Operations head</td></tr>
+</table>
+<p>Deadlines run from 9 am to 9 pm. At night an automatic reply gives the ticket number. Complaints go to central support because a store should not be the only judge of a complaint about itself.</p>
+<p>A ticket closes only with a reason: done, not interested, not eligible, duplicate, spam, or no response after 3 attempts. A complaint closes after the customer confirms, or after 3 unanswered follow-ups. One weekly report shows enquiries by source and type, open and overdue tickets, and franchise leads by stage.</p>
+
+<h2>2. Contact data model</h2>
+<p>A person is one <b>contact</b>. The contact can have several <b>roles</b> (customer and franchise lead, say) and many <b>tickets</b>. Each ticket keeps a history of every message, call, reassignment and status change, which cannot be edited.</p>
+<figure>
+<svg viewBox="0 0 700 132" font-family="Helvetica,Arial,sans-serif" font-size="11.5" fill="#16283a" role="img" aria-label="A contact has role details and tickets; a store and owner handle each ticket; each ticket has a history">
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b6274"/></marker></defs>
+<g stroke="#4b6274" fill="none" marker-end="url(#b)"><path d="M180 55L268 25"/><path d="M180 77L268 107"/><path d="M522 25L434 100"/><path d="M430 112H520"/></g>
+<g fill="#e2f1f1" stroke="#0b6e75"><rect x="20" y="43" width="160" height="46" rx="6"/><rect x="270" y="8" width="160" height="34" rx="6"/><rect x="270" y="94" width="160" height="34" rx="6"/><rect x="522" y="8" width="160" height="34" rx="6"/><rect x="522" y="94" width="160" height="34" rx="6"/></g>
+<g text-anchor="middle"><text x="100" y="63" font-weight="bold">Contact</text><text x="100" y="79">one per phone number</text><text x="350" y="29">Role details</text><text x="350" y="115" font-weight="bold">Ticket</text><text x="602" y="29">Store and owner</text><text x="602" y="115">Ticket history</text></g>
+<g font-size="10" fill="#5a6b7a"><text x="196" y="33">has roles</text><text x="186" y="108">raises tickets</text><text x="490" y="66">handles</text><text x="463" y="107">logs</text></g>
+</svg>
+</figure>
+<h3>Common fields for every contact</h3>
+<table>
+<tr><th style="width:28%">Field</th><th style="width:26%">Required</th><th>Note</th></tr>
+<tr><td>contact_id</td><td>Yes</td><td>Generated</td></tr>
+<tr><td>name</td><td>Yes</td><td>"Unknown" allowed until the first reply</td></tr>
+<tr><td>phone</td><td>Yes, unique</td><td>Stored as +91XXXXXXXXXX</td></tr>
+<tr><td>alternate_phone, email</td><td>No</td><td></td></tr>
+<tr><td>primary_category</td><td>Yes</td><td>One of the six below</td></tr>
+<tr><td>area, pincode</td><td>Customers and applicants</td><td>Used to find the nearest store</td></tr>
+<tr><td>nearest_store</td><td>If area is known</td><td>Calculated</td></tr>
+<tr><td>first_source, created_at, last_contacted_at</td><td>Yes</td><td>Automatic</td></tr>
+<tr><td>consent, consent_date</td><td>Yes</td><td>Needed before any promotional message</td></tr>
+<tr><td>status</td><td>Yes</td><td>Active, do not contact, or blocked</td></tr>
+</table>
+<h3>Extra fields by category</h3>
+<table>
+<tr><th style="width:28%">Category</th><th>Fields</th></tr>
+<tr><td>Customer</td><td>Usual store, address, service preference, last order date</td></tr>
+<tr><td>Job applicant</td><td>Skill, years of experience, expected pay, availability, interview result</td></tr>
+<tr><td>Franchise lead</td><td>City, budget, has property, timeline, stage, lost reason</td></tr>
+<tr><td>Vendor</td><td>Product, price, GST number, delivery area, rating</td></tr>
+<tr><td>Employee</td><td>Role, store, joining date, leaving date, manager</td></tr>
+<tr><td>RWA contact</td><td>Society, position, number of flats, permission status</td></tr>
+</table>
+<p><b>Ticket fields:</b> ticket_id, contact_id, type, source, message, store_id, owner_id, priority, status, created_at, respond_by, first_response_at, close_by, closed_at, close_reason, classified_by. <b>Status:</b> New, Assigned, In progress, Waiting on contact, Closed, Reopened.</p>
+
+<h2>3. De-duplication and data quality</h2>
+<table>
+<tr><th style="width:46%">Match found</th><th>What happens</th></tr>
+<tr><td>Same phone after cleaning</td><td>Same contact. Add the ticket and any new role.</td></tr>
+<tr><td>Same alternate phone or email</td><td>Suggest a merge</td></tr>
+<tr><td>Similar name and same pincode</td><td>Suggest a merge</td></tr>
+<tr><td>Same phone, different name</td><td>Keep one contact, flag as a possible shared phone</td></tr>
+<tr><td>Same person, same type, ticket still open</td><td>Add to the open ticket</td></tr>
+</table>
+<ul>
+<li>Clean the number first: <i>098765 43210</i>, <i>+91-9876543210</i> and <i>9876543210</i> are the same person.</li>
+<li>Only an exact phone match is automatic. A person approves every other merge, and both IDs are noted so a mistake can be undone. In the first version these other checks are done by hand once a week.</li>
+<li>A phone number must have 10 digits and start with 6, 7, 8 or 9.</li>
+<li>Category, skill, area and closing reason are picked from lists, not typed.</li>
+<li>A ticket cannot close until the required fields for its type are filled.</li>
+<li>Applicant availability older than 90 days is marked "recheck".</li>
+<li>A weekly report lists missing fields and pending merges, by owner.</li>
+</ul>
+
+<h2>4. Access by role and export control</h2>
+<table>
+<tr><th style="width:34%">Role</th><th>Can see</th><th>Can edit</th><th style="width:12%">Export</th></tr>
+<tr><td>Founder / admin</td><td>Everything</td><td>Everything</td><td>Yes</td></tr>
+<tr><td>Central support</td><td>Customers and all tickets</td><td>Tickets</td><td>No</td></tr>
+<tr><td>Team lead: franchise, HR, procurement, partnerships</td><td>Own category only</td><td>Own category</td><td>Ask admin</td></tr>
+<tr><td>Store owner, staff and riders</td><td>Only the tasks sent to them on WhatsApp</td><td>Reply "Done"</td><td>No</td></tr>
+</table>
+<p>At the start, stores have no CRM login, and a task carries only what is needed for that job. With AnyDry's own app, add area managers, a login for each store limited to its own tickets, and masked phone numbers.</p>
+<ul>
+<li>Only the admin can export. Others ask and give a reason. The admin logs who, what, when and why.</li>
+<li>When someone leaves, access ends the same day and their open tickets are reassigned.</li>
+<li>Company phone numbers and the company WhatsApp account are mandatory, so contacts stay with AnyDry.</li>
+<li>No system can stop someone writing a number down, so the franchise agreement should also say that customer data belongs to AnyDry.</li>
+</ul>
+
+<h2>5. Tool and indicative cost</h2>
+<table>
+<tr><th style="width:26%">Option</th><th>Good</th><th>Problem</th><th style="width:14%">Decision</th></tr>
+<tr><td>Google Sheets</td><td>Free, familiar</td><td>Weak access control, no routing</td><td>Demo only</td></tr>
+<tr><td>Airtable Team</td><td>Quick to build</td><td>50,000 records per base: tickets alone fill it in about 22 months at 5 stores</td><td>No</td></tr>
+<tr><td>Zoho CRM Professional</td><td>Ready-made, priced in rupees. Has a unique phone field, assignment rules, roles, custom modules and an audit log</td><td>Cost grows with every login</td><td>Start here</td></tr>
+<tr><td>Custom from day one</td><td>Fits exactly</td><td>Slow, and the rules are not proven yet</td><td>Later</td></tr>
+</table>
+<h3>Monthly cost at 5 stores</h3>
+<table>
+<tr><th style="width:42%">Item</th><th>Working</th><th style="width:15%">Rs a month</th></tr>
+<tr><td>Zoho CRM Professional (yearly billing)</td><td>6 central users &times; 1,400</td><td>8,400</td></tr>
+<tr><td>MyOperator SUV: calls, key menu, WhatsApp, CRM connection</td><td>Plan for up to 10 users</td><td>15,000</td></tr>
+<tr><td>WhatsApp message charges</td><td>(2,250 tickets &times; 4 &minus; 1,000 free) &times; 0.13</td><td>1,040</td></tr>
+<tr><td><b>Total before GST</b> (about Rs 28,800 with 18% GST)</td><td></td><td><b>about 24,500</b></td></tr>
+</table>
+<p>One-time setup: allow Rs 50,000 to 1 lakh (my estimate). The cheaper Rs 5,000 MyOperator plan has no CRM connection, so calls would be typed in by hand. Zoho features should be checked in a free trial before buying.</p>
+<h3>Why move to an own app at about 100 stores</h3>
+<p>Stores will by then need their own login. In Zoho that costs Rs 1,400 per store each month, or Rs 14 lakh a month at 1,000 stores. An own app costs roughly Rs 15 to 25 lakh to build and Rs 1 to 2 lakh a month to run (estimates; get three quotes). Spread over 3 years, that equals about 100 to 190 Zoho logins. So start building at about 50 stores and switch at about 100. WhatsApp at 1,000 stores is about Rs 2.3 lakh a month, and calling is extra.</p>
+<p style="font-size:8.5pt;color:#5a6b7a">Prices checked on 30 December 2026: <a href="https://www.zoho.com/crm/zohocrm-pricing.html">Zoho CRM pricing</a>, <a href="https://www.zoho.com/crm/complete-feature-list.html">Zoho features</a>, <a href="https://myoperator.com/pricing">MyOperator pricing</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">WhatsApp charging rules</a>, <a href="https://support.airtable.com/docs/airtable-plans">Airtable plans</a>.</p>
+
+<h2>6. Demo and sheet (50 sample enquiries)</h2>
+<p>All names, numbers, stores and locations are made up.</p>
+<ul>
+<li><b>Demo page:</b> type a message and see its type, team and contact; run the six messages from the case; search washermen near a store; switch role to see what each person sees.</li>
+<li><b>Sheet:</b> the same data, with contacts, tickets, a count report, and a washerman search that uses live formulas.</li>
+<li>The 50 enquiries become 48 tickets and 49 contacts (4 of them employees). Two follow-up messages joined open tickets, and repeat callers did not create second contacts.</li>
+</ul>
+<p><b>What the demo does not do:</b> it does not send WhatsApp messages or take calls, the role switch is only a view and not a login, it does not split a message with two requests, and it sorts with keywords only, not AI. I wrote the sample messages myself, so the demo says nothing about accuracy on real messages. The pilot has to measure that.</p>
+
+<h2>Worked example: six messages in one hour</h2>
+<table>
+<tr><th style="width:27%">Message</th><th style="width:20%">Who handles it</th><th style="width:34%">How it is stored</th><th>Closed when</th></tr>
+<tr><td>1. "Pickup chahiye, Sector 45" (WhatsApp, new number)</td><td>Sector 45 store, reply in 15 min</td><td>New contact, role customer; pickup ticket</td><td>Garments collected</td></tr>
+<tr><td>2. "Please collect 3 suits" (call, known number in Sector 52)</td><td>Sector 45 store, the nearest</td><td>Ticket added to the existing contact</td><td>Garments collected</td></tr>
+<tr><td>3. "Shirt pe daag reh gaya" (WhatsApp, known number)</td><td>Central support, DLF Phase 4 store tagged, 30 min</td><td>Complaint ticket linked to contact and store</td><td>Customer confirms</td></tr>
+<tr><td>4. "Want to open a franchise in Noida" (Meta ad)</td><td>Franchise sales, 1 hour</td><td>New contact, role franchise lead, with city and budget</td><td>Signed or rejected</td></tr>
+<tr><td>5. "Washerman hoon, 6 saal ka kaam" (walk-in)</td><td>HR, 24 hours</td><td>New contact, role job applicant: skill, experience, area</td><td>Hired, or kept in talent pool</td></tr>
+<tr><td>6. "We supply hangers and covers" (call)</td><td>Procurement, 48 hours</td><td>New contact, role vendor, with product</td><td>Listed or rejected</td></tr>
+</table>
+<p>Result: six tickets, each with one owner and a deadline. Two senders were already known, so only four new contacts were created.</p>
+
+<h2>Finding 10 experienced washermen near a store</h2>
+<ol>
+<li>Choose the store.</li>
+<li>Filter: job applicant, skill washerman, 2 or more years, not hired, not blocked.</li>
+<li>Look within 5 km. If there are fewer than 10, widen to 10 km, then 15 km.</li>
+<li>Sort by how soon they can start, then distance, then experience.</li>
+<li>Send the top names one approved WhatsApp message: "Are you available for work near Sector 45?" Their replies update availability.</li>
+</ol>
+<p>In Zoho this is one saved view per store (skill, experience and the areas near that store), so it should take well under five minutes. On the sample data for Sector 45, 12 people match within 5 km. The first 10:</p>
+<table>
+<tr><th>#</th><th>Name</th><th>Years</th><th>Area</th><th>km</th><th>Can start</th></tr>
+<tr><td>1</td><td>Kishan Lal</td><td>12</td><td>Sector 45</td><td>0.0</td><td>Now</td></tr>
+<tr><td>2</td><td>Ravi Shankar</td><td>5</td><td>Sector 46</td><td>1.1</td><td>Now</td></tr>
+<tr><td>3</td><td>Mohan Kumar</td><td>4</td><td>Sector 46</td><td>1.1</td><td>Now</td></tr>
+<tr><td>4</td><td>Bhola Ram</td><td>7</td><td>Sector 40</td><td>1.3</td><td>Now</td></tr>
+<tr><td>5</td><td>Dinesh Chand</td><td>10</td><td>Sector 52</td><td>1.7</td><td>Now</td></tr>
+<tr><td>6</td><td>Ramesh Lal</td><td>6</td><td>Jharsa</td><td>1.7</td><td>Now</td></tr>
+<tr><td>7</td><td>Shyam Babu</td><td>8</td><td>Wazirabad</td><td>2.1</td><td>Now</td></tr>
+<tr><td>8</td><td>Lakhan Singh</td><td>5</td><td>Sector 57</td><td>3.1</td><td>Now</td></tr>
+<tr><td>9</td><td>Om Prakash</td><td>6</td><td>Sector 14</td><td>3.5</td><td>Now</td></tr>
+<tr><td>10</td><td>Gopal Das</td><td>2</td><td>Jharsa</td><td>1.7</td><td>In 7 days</td></tr>
+</table>
+<p>This works only if HR records skill, experience and area for <b>every</b> applicant, including those not hired.</p>
+
+<h2>From 5 stores to 1,000</h2>
+<table>
+<tr><th style="width:22%"></th><th>5 stores</th><th>1,000 stores</th></tr>
+<tr><td>Enquiries a day</td><td>75</td><td>15,000</td></tr>
+<tr><td>Sorting</td><td>Menu, keywords and 1 person for unclear ones (30%)</td><td>AI reads free text; about 4 people check the unclear ones (5%). Sorting all by hand would need 75.</td></tr>
+<tr><td>Late pickups</td><td>Support calls the store</td><td>Moves to the next nearest store automatically</td></tr>
+<tr><td>Supervision</td><td>Founder</td><td>Area managers, each with their own stores</td></tr>
+<tr><td>Store access</td><td>Tasks on WhatsApp</td><td>Own login, own store only, phone numbers masked</td></tr>
+<tr><td>Tool</td><td>Zoho CRM</td><td>Own database and web app</td></tr>
+</table>
+<p><b>Rollout:</b> set up and clean old contacts (4 weeks), pilot in one store (4 weeks), then the other four stores (4 weeks). Each new store joins on its opening day. In the pilot I would measure the share of enquiries that need a person, replies on time by type, and duplicate contacts found.</p>
+
+<h2>Assumptions</h2>
+<ol>
+<li>Each store gets 15 enquiries a day.</li>
+<li>One person can sort 200 enquiries a day.</li>
+<li>About 30% need a person at first, falling to 5% as rules and AI improve.</li>
+<li>"Experienced" means 2 or more years.</li>
+<li>"Near a store" means within 5 km, widened to 10 and then 15 km.</li>
+<li>AnyDry can move store numbers to company-owned virtual numbers.</li>
+<li>Store owners and staff use WhatsApp.</li>
+<li>Orders and billing stay in the current system. This covers enquiries and contacts only.</li>
+<li>The central team at the start is 6 people.</li>
+<li>One company WhatsApp number, and about 4 messages per ticket.</li>
+<li>A month is 30 days; working hours are 9 am to 9 pm.</li>
+</ol>
+</body></html>

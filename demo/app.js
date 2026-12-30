@@ -51,10 +51,11 @@ function receive([time, source, name, rawPhone, area, message, label, status, ex
   db.tickets.push(ticket);
   return {ticket, contact: c, known, joined: false, by};
 }
+const daysAway = avail => Number(avail.replace(/\D/g, "")); // "Now" is 0, "In 7 days" is 7
 function findWashermen(store, minExp, radius) {
   return [...db.contacts.values()].filter(c => c.extra.skill === "Washerman" && c.extra.exp >= minExp && AREAS[c.area])
     .map(c => ({...c, dist: km(AREAS[c.area], STORES[store])})).filter(c => c.dist <= radius)
-    .sort((a, b) => (b.extra.avail === "Now") - (a.extra.avail === "Now") || a.dist - b.dist || b.extra.exp - a.extra.exp);
+    .sort((a, b) => daysAway(a.extra.avail) - daysAway(b.extra.avail) || a.dist - b.dist || b.extra.exp - a.extra.exp);
 }
 const ROLES = {
   "Founder / admin": {t: () => true, c: () => true, export: true},
@@ -63,7 +64,7 @@ const ROLES = {
   "HR": {t: t => t.type === "Job applicant", c: c => c.roles.some(r => r === "Job applicant" || r === "Employee")},
   "Procurement": {t: t => t.type === "Vendor", c: c => c.roles.includes("Vendor")},
   "Partnerships": {t: t => t.type === "RWA contact", c: c => c.roles.includes("RWA contact")},
-  "Store owner, Sector 45": {t: t => t.store === "Sector 45" && ["Pickup", "Complaint"].includes(t.type), c: () => false, mask: true}
+  "Store owner, Sector 45 (later phase)": {t: t => t.store === "Sector 45" && ["Pickup", "Complaint"].includes(t.type), c: () => false, mask: true}
 };
 ENTRIES.forEach(receive);
 EMPLOYEES.forEach(([name, p, job]) => db.contacts.set(cleanPhone(p), {id: "C" + String(db.contacts.size + 1).padStart(3, "0"),

@@ -33,6 +33,9 @@ Central support, franchise sales, HR, procurement, store owners, store staff, ri
 6. AnyDry can move store numbers to company-owned virtual numbers.
 7. Store owners and staff all use WhatsApp.
 8. Orders and billing stay in the current system. This project covers enquiries and contacts only.
+9. The central team in the first phase is 6 people: founder or admin, support, franchise sales, HR, procurement and partnerships.
+10. One company WhatsApp number to start with, and about 4 WhatsApp messages per ticket (3 to the person, 1 task to a store or team).
+11. A month is 30 days. Working hours are 9 am to 9 pm.
 
 ## Out of scope
 Billing, garment tracking, rider route planning and royalty calculation.

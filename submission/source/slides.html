@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AnyDry case TECH-2: slides, Lokesh Kumar</title>
+<style>
+@page{size:13.333in 7.5in;margin:0}
+*{box-sizing:border-box}body{margin:0;color:#16283a;font:20px/1.4 Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:13.333in;height:7.5in;padding:.55in .75in;position:relative;overflow:hidden;break-after:page;border-top:12px solid #0b6e75}
+h1{font-size:46px;line-height:1.15;margin:.5in 0 14px}h2{font-size:33px;line-height:1.2;margin:0 0 22px}
+p{margin:0 0 14px}ul{margin:0;padding-left:24px}li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:18px}th,td{border:1px solid #c6d2da;padding:8px 12px;text-align:left;vertical-align:top}th{background:#e2f1f1}
+.sub{color:#5a6b7a}.two{display:flex;gap:34px}.two>div{flex:1}.box{background:#e2f1f1;border-radius:10px;padding:18px 22px}
+.big{font-size:54px;font-weight:bold;color:#0b6e75;line-height:1.1}a{color:#0b6e75}
+.n{position:absolute;right:.4in;bottom:.25in;font-size:13px;color:#5a6b7a}
+.flow{display:flex;align-items:stretch;gap:8px;margin-bottom:16px}.flow div{flex:1;border:2px solid #0b6e75;border-radius:9px;padding:12px;font-size:17px;text-align:center}
+.flow b{display:block;font-size:20px;margin-bottom:4px}.flow span{flex:0;align-self:center;color:#4b6274;font-size:24px}
+.teams{display:flex;gap:10px;margin:8px 0 18px}.teams div{flex:1;background:#e2f1f1;border-radius:9px;padding:12px 6px;text-align:center;font-size:16px}.teams b{display:block;font-size:18px}
+</style></head><body>
+
+<section>
+<p class="sub">AnyDry case TECH-2 &middot; Lead routing and one contact list</p>
+<h1>Every enquiry gets an owner.<br>Every contact is stored once.</h1>
+<p class="sub">Lokesh Kumar</p>
+<div class="two" style="margin-top:.55in">
+<div class="box"><b>Today</b><br>One queue, one or two people. Franchise leads get lost, complaints wait, contacts leave on personal phones.</div>
+<div class="box"><b>Why</b><br>No enquiry has an owner or a deadline, and contacts belong to phones, not to AnyDry.</div>
+</div>
+<div class="n">1</div>
+</section>
+
+<section>
+<h2>One path for every call and message</h2>
+<div class="flow">
+<div><b>Sources</b>Main and store numbers, WhatsApp, ads, portals, walk-ins</div><span>&rsaquo;</span>
+<div><b>Ticket</b>Phone cleaned and matched to a contact</div><span>&rsaquo;</span>
+<div><b>Classify</b>Source, call menu, open ticket, keywords</div><span>&rsaquo;</span>
+<div><b>Route</b>By type, then by location</div><span>&rsaquo;</span>
+<div><b>Close</b>With a reason. Late ones escalate</div>
+</div>
+<p class="sub">Anything unclear goes to a person within 15 minutes. AI reads free text later.</p>
+<div class="teams">
+<div><b>Pickup</b>Nearest store<br>15 min</div><div><b>Complaint</b>Central support<br>30 min</div><div><b>Franchise</b>Sales<br>1 hour</div>
+<div><b>Job</b>HR<br>24 hours</div><div><b>Vendor</b>Procurement<br>48 hours</div><div><b>RWA</b>Partnerships<br>24 hours</div>
+</div>
+<p><b>A complaint does not go to the store alone:</b> a store should not be the only judge of a complaint about itself.</p>
+<div class="n">2</div>
+</section>
+
+<section>
+<h2>Six messages in one hour</h2>
+<table>
+<tr><th>Message</th><th>Goes to</th><th>Stored as</th></tr>
+<tr><td>"Pickup chahiye, Sector 45"</td><td>Sector 45 store</td><td>New contact: customer</td></tr>
+<tr><td>"Please collect 3 suits" (known number)</td><td>Sector 45 store</td><td>Ticket on the existing contact</td></tr>
+<tr><td>"Shirt pe daag reh gaya"</td><td>Central support, store tagged</td><td>Complaint on contact and store</td></tr>
+<tr><td>"Want to open a franchise in Noida"</td><td>Franchise sales</td><td>Franchise lead: city, budget</td></tr>
+<tr><td>"Washerman hoon, 6 saal ka kaam"</td><td>HR</td><td>Applicant: skill, experience, area</td></tr>
+<tr><td>"We supply hangers and covers"</td><td>Procurement</td><td>Vendor: product</td></tr>
+</table>
+<p style="margin-top:20px">Six tickets, each with an owner and a deadline. Two senders were already known, so no second contact.</p>
+<div class="n">3</div>
+</section>
+
+<section>
+<h2>One person, one record. Each team sees only its part.</h2>
+<div class="two">
+<div><ul>
+<li><b>Contact</b>, keyed on the cleaned phone number</li>
+<li><b>Roles</b> on it: customer, applicant, franchise lead, vendor, employee, RWA</li>
+<li><b>Tickets</b> on it, each with a history that cannot be edited</li>
+<li>Only an exact phone match is automatic; a person approves other merges</li>
+<li>Lists instead of free typing; no closing without a reason</li>
+</ul></div>
+<div><table>
+<tr><th>Role</th><th>Sees</th><th>Export</th></tr>
+<tr><td>Founder</td><td>Everything</td><td>Yes</td></tr>
+<tr><td>Central support</td><td>Customers, all tickets</td><td>No</td></tr>
+<tr><td>Team leads</td><td>Own category</td><td>Ask admin</td></tr>
+<tr><td>Stores, riders</td><td>Only their WhatsApp tasks</td><td>No</td></tr>
+</table>
+<p style="margin-top:14px">Company numbers only. Access ends the day someone leaves.</p></div>
+</div>
+<div class="n">4</div>
+</section>
+
+<section>
+<h2>10 experienced washermen, without a new job ad</h2>
+<div class="two">
+<div><ul>
+<li>Every applicant is saved with skill, experience and area, hired or not</li>
+<li>Filter: washerman, 2+ years, within 5 km (widen to 10, then 15)</li>
+<li>Soonest available first, then nearest</li>
+<li>One approved WhatsApp message to the top names</li>
+</ul>
+<p style="margin-top:20px" class="box">Sample data, Sector 45: <b>12 matches</b> within 5 km, 9 can start now.</p></div>
+<div><table>
+<tr><th>Name</th><th>Years</th><th>km</th><th>Can start</th></tr>
+<tr><td>Kishan Lal</td><td>12</td><td>0.0</td><td>Now</td></tr>
+<tr><td>Ravi Shankar</td><td>5</td><td>1.1</td><td>Now</td></tr>
+<tr><td>Mohan Kumar</td><td>4</td><td>1.1</td><td>Now</td></tr>
+<tr><td>Bhola Ram</td><td>7</td><td>1.3</td><td>Now</td></tr>
+<tr><td>Dinesh Chand</td><td>10</td><td>1.7</td><td>Now</td></tr>
+<tr><td colspan="4" class="sub">and 7 more (made-up names)</td></tr>
+</table></div>
+</div>
+<div class="n">5</div>
+</section>
+
+<section>
+<h2>Buy first, build when stores need logins</h2>
+<div class="two">
+<div class="box"><b>Now: 5 to about 100 stores</b><br>Zoho CRM + MyOperator; stores get tasks on WhatsApp
+<div class="big" style="margin-top:14px">Rs 24,500</div>a month before GST
+<p style="margin-top:12px;font-size:17px">Zoho 8,400 &middot; calls and WhatsApp plan 15,000 &middot; messages 1,040. Setup Rs 50,000 to 1 lakh (estimate).</p></div>
+<div class="box"><b>Later: about 100 to 1,000 stores</b><br>AnyDry's own database and web app
+<div class="big" style="margin-top:14px">Rs 15&ndash;25 lakh</div>to build, plus Rs 1&ndash;2 lakh a month (estimates)
+<p style="margin-top:12px;font-size:17px">A Zoho login for each of 1,000 stores would cost Rs 14 lakh a month.</p></div>
+</div>
+<p style="margin-top:22px">Same field names and IDs from day one, so the data moves across.</p>
+<div class="n">6</div>
+</section>
+
+<section>
+<h2>Start with one store, and measure</h2>
+<table>
+<tr><th>Weeks 1 to 4</th><th>Weeks 5 to 8</th><th>Weeks 9 to 12</th></tr>
+<tr><td>Set up, move numbers, clean old contacts</td><td>Pilot in one store</td><td>The other four stores</td></tr>
+</table>
+<p style="margin-top:22px"><b>The pilot has to prove my assumptions:</b></p>
+<ul>
+<li>15 enquiries a store a day</li>
+<li>30% of enquiries need a person to sort them</li>
+<li>Replies go out within the deadline for each type</li>
+</ul>
+<p class="box" style="margin-top:22px">Demo with 50 sample enquiries: <a href="https://lokifergusion9.github.io/anydry-case/demo/">lokifergusion9.github.io/anydry-case/demo</a><br>
+It uses keyword rules only, and does not send real messages.</p>
+<div class="n">7</div>
+</section>
+</body></html>

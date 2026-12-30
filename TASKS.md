@@ -17,10 +17,10 @@ Deadline: **Thursday, 31 December 2026, 11:59 PM**, by replying to the case stud
 ## 1. Plan
 - [x] Problem, design, data model, decisions
 - [ ] Lokesh reviews the assumptions and decisions
-- [ ] Confirm prices on vendor pages
+- [x] Confirm prices on vendor pages
 
 ## 2. Build
-- [ ] Sheet with 50 made-up entries: contacts, tickets, stores
+- [x] Sheet with 50 made-up entries: contacts, tickets, stores
 - [x] Simple demo page on the same 50 entries: enter a message, see its type, team and contact
 - [x] Washerman search by store
 - [x] One filtered view per role to show access rules
@@ -39,13 +39,13 @@ Deadline: **Thursday, 31 December 2026, 11:59 PM**, by replying to the case stud
 | 3. De-duplication and data quality | DATA_MODEL.md |
 | 4. Access rules and export | DATA_MODEL.md |
 | 5. Tool and cost | DECISIONS.md |
-| 6. Demo with about 50 entries | demo/ |
+| 6. Demo with about 50 entries | demo/ and submission/ sheet |
 | Worked example and washerman search | DESIGN.md |
 
-- [ ] Solution document, step by step
+- [x] Solution document, step by step
 - [ ] Demo link that opens without signing in
-- [ ] Presentation of 5 minutes or less
-- [ ] Assumptions
+- [x] Presentation of 5 minutes or less
+- [x] Assumptions
 
 ## 5. Send
 - [ ] Practise the presentation once with a timer

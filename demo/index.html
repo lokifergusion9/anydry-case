@@ -26,7 +26,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <div id="wc" class="out" aria-live="polite"></div><div class="scroll" id="wt"></div></section>
 <section><h2>3. Tickets and contacts by role</h2><p>Each person sees only what they need. Only the admin can export.</p>
 <div class="row"><label>View as<select id="role"></select></label><button id="exp" type="button">Export contacts</button></div>
-<div id="rc" class="out"></div><h2>Tickets</h2><div class="scroll" id="tt"></div><h2 style="margin-top:18px">Contacts</h2><div class="scroll" id="ct"></div></section>
+<div id="rc" class="out"></div><h2>What came in and what happened to it</h2><div class="scroll" id="st"></div><h2 style="margin-top:18px">Tickets</h2><div class="scroll" id="tt"></div><h2 style="margin-top:18px">Contacts</h2><div class="scroll" id="ct"></div></section>
 </main>
 <script src="data.js"></script><script src="app.js"></script>
 <script>
@@ -38,9 +38,10 @@ const phone=(p,m)=>m?p.slice(0,5)+"xxxxx"+p.slice(-3):p;
 const detail=c=>Object.values(c.extra).map((v,i)=>Object.keys(c.extra)[i]==="exp"?v+" yrs":Object.keys(c.extra)[i]==="flats"?v+" flats":v).join(", ");
 function draw(){const r=ROLES[$("role").value],T=db.tickets.filter(r.t),C=[...db.contacts.values()].filter(r.c);
 $("exp").disabled=!r.export;$("rc").textContent=`${T.length} of ${db.tickets.length} tickets and ${C.length} of ${db.contacts.size} contacts visible`;
+$("st").innerHTML=table(["Type","Tickets","Open","Closed"],[...new Set(T.map(t=>t.type))].map(k=>{const a=T.filter(t=>t.type===k),n=a.filter(t=>t.status==="Closed").length;return[k,a.length,a.length-n,n]}));
 $("tt").innerHTML=table(["Ticket","Time","Source","Name","Phone","Message","Type","Sorted by","Owner","Reply within","Status"],[...T].reverse().map(t=>[t.id,t.time,t.source,t.name,phone(t.phone,r.mask),t.messages.join(" / "),t.type,t.by,t.owner,t.due,t.status]));
 $("ct").innerHTML=table(["ID","Name","Phone","Main category","All roles","Area","Nearest store","Details","First source"],C.map(c=>[c.id,c.name,c.phone,c.category||"Unclear",c.roles.join(", "),c.area,c.store||"-",detail(c),c.source]));
-const w=findWashermen($("ws").value,+$("we").value,+$("wr").value);$("wc").textContent=`${w.length} washermen found. Available now first, then nearest.`;
+const w=findWashermen($("ws").value,+$("we").value,+$("wr").value);$("wc").textContent=`${w.length} washermen found. Soonest available first, then nearest.`;
 $("wt").innerHTML=table(["Name","Phone","Experience","Area","Distance","Available"],w.map(c=>[c.name,c.phone,c.extra.exp+" years",c.area,c.dist.toFixed(1)+" km",c.extra.avail]))}
 const say=r=>r.error?`<span class="err">${esc(r.error)}</span>`:`<b>${esc(r.ticket.type)}</b> → ${esc(r.ticket.owner)}, reply within ${esc(r.ticket.due)}. Sorted by: ${esc(r.by.toLowerCase())}. ${r.joined?"Added to open ticket "+r.ticket.id:"New ticket "+r.ticket.id}, ${r.known?"existing":"new"} contact ${r.contact.id}.`;
 $("f").onsubmit=e=>{e.preventDefault();$("out").innerHTML=say(receive(["Just now",$("src").value,$("name").value.trim(),$("phone").value,$("area").value,$("msg").value.trim()]));draw()};

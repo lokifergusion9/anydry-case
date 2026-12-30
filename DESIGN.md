@@ -42,7 +42,8 @@ flowchart TD
 | 4 | Keywords at first, AI later, on Hindi, English or Hinglish text | "kapde pe daag reh gaya" means complaint |
 | 5 | Human | No clear match in steps 1 to 4 |
 
-- If a message has two requests, create two tickets. Handle the complaint first.
+- Calls use a key menu (1 pickup, 2 complaint, 3 franchise, 4 job, 5 supplier). Anyone who presses nothing reaches a person, who picks the type from a list.
+- If a message has two requests, the person checking it creates two tickets. Handle the complaint first.
 - A known role is a hint, never the answer. An existing customer may be asking about a franchise.
 - Each human correction is saved and used to improve step 4.
 
@@ -77,7 +78,7 @@ A ticket needs a closing reason: done, not interested, not eligible, duplicate, 
 | # | Message | Type | Goes to | How it is stored | Closed when |
 |---|---|---|---|---|---|
 | 1 | "Pickup chahiye, Sector 45" | Pickup | Store nearest Sector 45 | New contact, role customer | Garments collected |
-| 2 | "Please collect 3 suits" from a known number | Pickup | Customer's usual store | Ticket added to existing contact | Garments collected |
+| 2 | "Please collect 3 suits" from a known number | Pickup | Nearest store to the customer | Ticket added to existing contact | Garments collected |
 | 3 | "Shirt pe daag reh gaya" | Complaint | Central support, store tagged | Ticket linked to contact and store | Customer confirms |
 | 4 | "Want to open a franchise in Noida" | Franchise | Franchise sales | Role franchise lead, with city and budget | Signed or rejected |
 | 5 | "Washerman hoon, 6 saal ka kaam" | Job | HR | Role applicant: skill, experience, area | Hired, or kept in talent pool |
@@ -95,6 +96,8 @@ A ticket needs a closing reason: done, not interested, not eligible, duplicate, 
 
 This works only if HR records skill, experience and area for **every** applicant, including those not hired.
 
+In the first phase this is one saved view per store in the CRM: skill, experience and the list of areas near that store. At 1,000 stores the own system calculates the distance.
+
 ## Seeing what happened to every lead
 One weekly report: enquiries by source and type, open and overdue tickets, and franchise leads by stage.
 
@@ -107,4 +110,4 @@ The flow, categories and rules stay the same. Only these change:
 | Late pickups | Support calls the store | Moves to the next nearest store automatically |
 | Supervision | Founder | Area managers, each with their own stores |
 | Store access | Tasks on WhatsApp | Own login, own store only, phone numbers masked |
-| Tool | Zoho CRM | Own database and web app |
+| Tool | Zoho CRM | Own database and web app (from about 100 stores) |

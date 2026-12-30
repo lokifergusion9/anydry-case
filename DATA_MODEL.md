@@ -71,12 +71,13 @@ ticket_id, contact_id, type, source, message, store_id, owner_id, priority, stat
 | Founder / admin | Everything | Everything | Yes |
 | Central support | Customers and all tickets | Tickets | No |
 | Team lead (franchise, HR, procurement, partnerships) | Own category only | Own category | Ask admin |
-| Store owner | Own store's tickets | Status of own tickets | No |
-| Store staff and riders | Tasks sent to them on WhatsApp | Reply "Done" | No |
+| Store owner, staff and riders | Only the tasks sent to them on WhatsApp | Reply "Done" | No |
 
 In the first version, stores get tasks on WhatsApp and have no CRM login. They see only the details needed for that job.
 
-At 1,000 stores, add an area manager role, store logins limited to their own store, and masked phone numbers.
+In the CRM, a contact is stored once. Each category (applicant, franchise lead and so on) is a separate detail record linked to it, so a team gets access to its own category's records only.
+
+With the own system (from about 100 stores), add an area manager role, store logins limited to their own store, and masked phone numbers.
 
 ## Export control
 1. Only the admin can export. Others ask with a reason.
