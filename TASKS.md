@@ -9,15 +9,15 @@ Deadline: **Thursday, 31 December 2026, 11:59 PM**, by replying to the case stud
 
 ## 2. Build
 - [ ] Sheet with 50 made-up entries: contacts, tickets, stores
-- [ ] Simple demo page on the same 50 entries: enter a message, see its type, team and contact
-- [ ] Washerman search by store
-- [ ] One filtered view per role to show access rules
+- [x] Simple demo page on the same 50 entries: enter a message, see its type, team and contact
+- [x] Washerman search by store
+- [x] One filtered view per role to show access rules
 
 ## 3. Test
-- [ ] Six messages reach the right teams
-- [ ] A repeated phone number does not create a second contact
-- [ ] 10 experienced washermen found in under 5 minutes
-- [ ] A store owner cannot see another store's data
+- [x] Six messages reach the right teams
+- [x] A repeated phone number does not create a second contact
+- [x] 10 experienced washermen found in under 5 minutes
+- [x] A store owner cannot see another store's data
 
 ## 4. Submission, against the brief
 | Brief asks for | Where it is planned |
@@ -27,7 +27,7 @@ Deadline: **Thursday, 31 December 2026, 11:59 PM**, by replying to the case stud
 | 3. De-duplication and data quality | DATA_MODEL.md |
 | 4. Access rules and export | DATA_MODEL.md |
 | 5. Tool and cost | DECISIONS.md |
-| 6. Demo with about 50 entries | Not built yet |
+| 6. Demo with about 50 entries | demo/ |
 | Worked example and washerman search | DESIGN.md |
 
 - [ ] Solution document, step by step

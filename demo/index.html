@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnyDry case study: lead routing demo</title>
+<style>
+:root{--ink:#16283a;--mute:#5a6b7a;--line:#d9e1e7;--bg:#f4f7f9;--card:#fff;--accent:#0b6e75;--soft:#e2f1f1;--warn:#a3480c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1100px;margin:auto;padding:20px}h1{font-size:28px;line-height:1.2;margin:12px 0 6px}h2{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;color:var(--mute);max-width:70ch}section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}label{display:grid;gap:4px;font-size:14px;color:var(--mute);flex:1 1 150px}label.wide{flex-basis:100%}
+input,select,button{font:inherit;padding:9px 11px;border:1px solid #b5c2cc;border-radius:7px;background:#fff;color:var(--ink);min-width:0;width:100%}
+button{width:auto;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;cursor:pointer}button.alt{background:#fff;color:var(--accent)}button:disabled{background:#e8edf0;border-color:var(--line);color:var(--mute);cursor:not-allowed}
+:focus-visible{outline:3px solid #7cc4c8;outline-offset:2px}.scroll{overflow:auto;max-height:430px;border:1px solid var(--line);border-radius:7px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:#edf2f5;white-space:nowrap}td.n{white-space:nowrap}
+.out{background:var(--soft);border-radius:7px;padding:12px 14px;margin-bottom:12px}.out:empty{display:none}.err{color:var(--warn);font-weight:600}
+</style></head><body>
+<header><h1>Every enquiry gets an owner. Every contact is stored once.</h1>
+<p>Demo for the AnyDry case study by Lokesh Kumar. It starts with 50 sample enquiries. All names, numbers and store locations are made up, and nothing you type is saved or sent.</p></header>
+<main>
+<section><h2>1. Send an enquiry</h2><p>Try a message in English or Hinglish, or run the six messages from the case.</p>
+<form id="f"><div class="row"><label>Source<select id="src"></select></label><label>Name<input id="name" value="Test person" required></label><label>Phone<input id="phone" value="98765 43210" inputmode="tel" required></label><label>Area<select id="area"></select></label>
+<label class="wide">Message<input id="msg" value="Pickup chahiye, 3 shirts" required></label></div>
+<div class="row"><button>Send enquiry</button><button type="button" class="alt" id="six">Run the 6 example messages</button></div></form>
+<div id="out" class="out" aria-live="polite"></div></section>
+<section><h2>2. Find washermen near a store</h2><p>Every past applicant stays searchable, so there is no need for a new job ad.</p>
+<div class="row"><label>Store<select id="ws"></select></label><label>Minimum experience<select id="we"><option value="0">Any</option><option value="2" selected>2 years</option><option value="5">5 years</option></select></label><label>Within<select id="wr"><option value="3">3 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="15">15 km</option></select></label></div>
+<div id="wc" class="out" aria-live="polite"></div><div class="scroll" id="wt"></div></section>
+<section><h2>3. Tickets and contacts by role</h2><p>Each person sees only what they need. Only the admin can export.</p>
+<div class="row"><label>View as<select id="role"></select></label><button id="exp" type="button">Export contacts</button></div>
+<div id="rc" class="out"></div><h2>Tickets</h2><div class="scroll" id="tt"></div><h2 style="margin-top:18px">Contacts</h2><div class="scroll" id="ct"></div></section>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,m=>"&#"+m.charCodeAt()+";");
+const opts=(id,a)=>$(id).innerHTML=a.map(x=>`<option>${esc(x)}</option>`).join("");
+opts("src",["WhatsApp","Phone call","Meta ads","Google ads","Franchise portal","Walk-in"]);opts("area",Object.keys(AREAS));opts("ws",Object.keys(STORES));opts("role",Object.keys(ROLES));
+const table=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td${i<2?' class="n"':""}>${esc(x)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${h.length}">Nothing to show for this role.</td></tr>`}</tbody></table>`;
+const phone=(p,m)=>m?p.slice(0,5)+"xxxxx"+p.slice(-3):p;
+const detail=c=>Object.values(c.extra).map((v,i)=>Object.keys(c.extra)[i]==="exp"?v+" yrs":Object.keys(c.extra)[i]==="flats"?v+" flats":v).join(", ");
+function draw(){const r=ROLES[$("role").value],T=db.tickets.filter(r.t),C=[...db.contacts.values()].filter(r.c);
+$("exp").disabled=!r.export;$("rc").textContent=`${T.length} of ${db.tickets.length} tickets and ${C.length} of ${db.contacts.size} contacts visible`;
+$("tt").innerHTML=table(["Ticket","Time","Source","Name","Phone","Message","Type","Sorted by","Owner","Reply within","Status"],[...T].reverse().map(t=>[t.id,t.time,t.source,t.name,phone(t.phone,r.mask),t.messages.join(" / "),t.type,t.by,t.owner,t.due,t.status]));
+$("ct").innerHTML=table(["ID","Name","Phone","Main category","All roles","Area","Nearest store","Details","First source"],C.map(c=>[c.id,c.name,c.phone,c.category||"Unclear",c.roles.join(", "),c.area,c.store||"-",detail(c),c.source]));
+const w=findWashermen($("ws").value,+$("we").value,+$("wr").value);$("wc").textContent=`${w.length} washermen found. Available now first, then nearest.`;
+$("wt").innerHTML=table(["Name","Phone","Experience","Area","Distance","Available"],w.map(c=>[c.name,c.phone,c.extra.exp+" years",c.area,c.dist.toFixed(1)+" km",c.extra.avail]))}
+const say=r=>r.error?`<span class="err">${esc(r.error)}</span>`:`<b>${esc(r.ticket.type)}</b> → ${esc(r.ticket.owner)}, reply within ${esc(r.ticket.due)}. Sorted by: ${esc(r.by.toLowerCase())}. ${r.joined?"Added to open ticket "+r.ticket.id:"New ticket "+r.ticket.id}, ${r.known?"existing":"new"} contact ${r.contact.id}.`;
+$("f").onsubmit=e=>{e.preventDefault();$("out").innerHTML=say(receive(["Just now",$("src").value,$("name").value.trim(),$("phone").value,$("area").value,$("msg").value.trim()]));draw()};
+$("six").onclick=()=>{$("out").innerHTML=EXAMPLE.map(x=>`<div>“${esc(x[5])}”<br>${say(receive(x))}</div>`).join("<br>");$("six").disabled=true;draw()};
+$("exp").onclick=()=>{const q=s=>{s=String(s??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},rows=[["ID","Name","Phone","Category","Area"],...[...db.contacts.values()].map(c=>[c.id,c.name,c.phone,c.category,c.area])];
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="contacts.csv";a.click()};
+["ws","we","wr","role"].forEach(i=>$(i).onchange=draw);draw();
+</script></body></html>

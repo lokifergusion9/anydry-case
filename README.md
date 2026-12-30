@@ -17,6 +17,7 @@ flowchart LR
 | [DESIGN.md](DESIGN.md) | Flow, classification, routing, deadlines, worked example |
 | [DATA_MODEL.md](DATA_MODEL.md) | Fields, de-duplication, data quality, access and export |
 | [DECISIONS.md](DECISIONS.md) | Tool choice, cost and rejected options |
+| [demo/](demo/) | Working demo with 50 sample enquiries; download the folder and open `index.html` |
 | [TASKS.md](TASKS.md) | Checklist against the brief |
 
 All names, phone numbers and entries in this project are made up.
