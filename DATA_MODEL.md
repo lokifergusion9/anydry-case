@@ -76,7 +76,7 @@ ticket_id, contact_id, type, source, message, store_id, owner_id, priority, stat
 
 In the first version, stores get tasks on WhatsApp and have no CRM login. They see only the details needed for that job.
 
-**Later:** area manager role, masked phone numbers with calling from the app, and alerts on unusual viewing.
+At 1,000 stores, add an area manager role, store logins limited to their own store, and masked phone numbers.
 
 ## Export control
 1. Only the admin can export. Others ask with a reason.
@@ -86,5 +86,4 @@ In the first version, stores get tasks on WhatsApp and have no CRM login. They s
 
 No system can stop someone from writing down a number. The franchise agreement should also say that customer data belongs to AnyDry.
 
-## Privacy
-Collect only what is needed, record consent, honour "do not contact", and delete personal data on valid request. A lawyer should check this against India's data protection law (DPDP Act) before launch.
+**Privacy:** record consent before sending promotions, and honour "do not contact".

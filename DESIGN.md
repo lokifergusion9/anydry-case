@@ -6,8 +6,6 @@
 3. Route by type first, then by location.
 4. Every ticket has one owner, one deadline and a closing reason.
 
-This page shows the full design. The first version is smaller: see [PROBLEM.md](PROBLEM.md#first-version-and-later).
-
 ## Flow
 ```mermaid
 flowchart TD
@@ -97,5 +95,16 @@ A ticket needs a closing reason: done, not interested, not eligible, duplicate, 
 
 This works only if HR records skill, experience and area for **every** applicant, including those not hired.
 
-## Weekly founder dashboard
-Enquiries by source and type, percentage on time, open and overdue tickets, franchise leads by stage, complaints per 100 orders by store, and demand from areas not served.
+## Seeing what happened to every lead
+One weekly report: enquiries by source and type, open and overdue tickets, and franchise leads by stage.
+
+## What changes from 5 to 1,000 stores
+The flow, categories and rules stay the same. Only these change:
+
+| | 5 stores | 1,000 stores |
+|---|---|---|
+| Sorting | Menu, keywords and one person | AI reads free text; about 4 people check unclear ones |
+| Late pickups | Support calls the store | Moves to the next nearest store automatically |
+| Supervision | Founder | Area managers, each with their own stores |
+| Store access | Tasks on WhatsApp | Own login, own store only, phone numbers masked |
+| Tool | Zoho CRM | Own database and web app |

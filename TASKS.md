@@ -20,11 +20,17 @@ Deadline: **Thursday, 31 December 2026, 11:59 PM**, by replying to the case stud
 - [ ] A store owner cannot see another store's data
 
 ## 4. Submission, against the brief
-- [ ] Solution, step by step
-- [ ] Flow diagram
-- [ ] Data model, de-duplication and access rules
-- [ ] Worked example
-- [ ] Tools and indicative cost
+| Brief asks for | Where it is planned |
+|---|---|
+| 1. Flow diagram | DESIGN.md |
+| 2. Contact data model | DATA_MODEL.md |
+| 3. De-duplication and data quality | DATA_MODEL.md |
+| 4. Access rules and export | DATA_MODEL.md |
+| 5. Tool and cost | DECISIONS.md |
+| 6. Demo with about 50 entries | Not built yet |
+| Worked example and washerman search | DESIGN.md |
+
+- [ ] Solution document, step by step
 - [ ] Demo link that opens without signing in
 - [ ] Presentation of 5 minutes or less
 - [ ] Assumptions

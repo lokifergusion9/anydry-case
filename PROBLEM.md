@@ -17,15 +17,6 @@ AnyDry runs 5 stores in Gurugram and wants to reach about 1,000, mostly franchis
 ## Who uses the system
 Central support, franchise sales, HR, procurement, store owners, store staff, riders, area managers and the founder.
 
-## Success measures
-| Measure | Target after 3 months at 5 stores |
-|---|---|
-| Enquiries recorded as a ticket | 95%, including missed calls |
-| Tickets with a named owner | 100% |
-| Tickets answered within deadline | 80% |
-| Tickets sorted without a human | 70% |
-| Find 10 experienced washermen near a store | Under 5 minutes |
-
 ## Scale
 | | 5 stores | 50 stores | 1,000 stores |
 |---|---|---|---|
@@ -42,15 +33,6 @@ Central support, franchise sales, HR, procurement, store owners, store staff, ri
 6. AnyDry can move store numbers to company-owned virtual numbers.
 7. Store owners and staff all use WhatsApp.
 8. Orders and billing stay in the current system. This project covers enquiries and contacts only.
-
-## First version and later
-| First version (5 stores) | Later, only when needed |
-|---|---|
-| Company numbers, WhatsApp menu, ad leads in one CRM | AI reading free text |
-| Six types, one owner and one deadline each | Automatic reassignment between stores |
-| Duplicate check on phone number | Suggested merges on name and pincode |
-| Five access roles, export by admin only | Masked calling, alerts on unusual viewing |
-| Weekly report from the CRM | Live dashboard, own database |
 
 ## Out of scope
 Billing, garment tracking, rider route planning and royalty calculation.

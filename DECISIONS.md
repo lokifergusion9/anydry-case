@@ -4,9 +4,9 @@
 | Phase | Stores | System |
 |---|---|---|
 | 1 | 5 to about 50 | Zoho CRM for the central team; stores get tasks on WhatsApp |
-| 2 | Beyond about 50 | Review: own database and web app, with calling and WhatsApp still rented |
+| 2 | About 50 to 1,000 | Own database and web app, with calling and WhatsApp still rented |
 
-**Why change:** per-user pricing suits a small central team, but not a login for every store. Phase 2 is a direction, not a commitment. Decide at about 40 stores, using real ticket numbers.
+**Why change:** per-user pricing suits a small central team, but not a login for every store. Plan the move at about 40 stores, using real ticket numbers. Use the same field names and IDs from day one so data moves easily.
 
 ## Options compared
 | Option | Good | Problem | Decision |
@@ -44,32 +44,8 @@ Setup work is extra: allow Rs 50,000 to 1 lakh (assumption).
 
 At 1,000 stores, one Zoho login per store would cost about Rs 14 lakh a month, so building becomes worth it well before that. These are rough figures for direction only.
 
-## Other decisions
-| # | Decision | Reason |
-|---|---|---|
-| 1 | Phone number identifies a contact | Every source has it; email is rare |
-| 2 | One contact, many roles | Avoids storing one person twice |
-| 3 | Menu and keywords first, AI later | Cheaper and predictable; the pilot gives real messages to test AI on |
-| 4 | Complaints go to central support | A store should not judge itself alone |
-| 5 | Stores use WhatsApp in phase 1 | No training and no extra logins |
-| 6 | Keep rejected applicants | They are the next hiring pool |
-
-## Risks
-| Risk | Response |
-|---|---|
-| Staff keep using personal numbers | Publish only company numbers; check monthly |
-| Enquiries go to the wrong team | Easy reassign, weekly review of mistakes |
-| Moving from Zoho is painful | Use the same field names and IDs from day one |
-| Stores ignore tasks | Central support follows up; weekly response time shared with stores |
-
 ## Rollout
-- **Weeks 1-2:** agree types, owners and deadlines; set up the CRM and company numbers
-- **Weeks 3-4:** import and clean old contacts; train the central team
-- **Weeks 5-8:** pilot in 1 store, fix what fails
-- **Weeks 9-12:** add the other 4 stores
-- **After that:** each new store joins on opening day
-
-One intern can run this with support from the current team and the CRM vendor.
+Set up and clean old contacts (4 weeks), pilot in 1 store (4 weeks), then the other 4 stores (4 weeks). Each new store joins on opening day.
 
 ## Price sources, checked 30 December 2026
 Confirm on each vendor's own page before using these figures.
